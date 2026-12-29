@@ -46,9 +46,6 @@ jobs:
       - run: pnpm install --frozen-lockfile
         working-directory: site
 
-      - run: pnpm typecheck
-        working-directory: site
-
       - name: Pages base path
         id: pages
         uses: actions/configure-pages@v5
@@ -64,6 +61,10 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
+
+      - run: pnpm typecheck
+        working-directory: site
+
 
   deploy:
     name: Deploy docs
